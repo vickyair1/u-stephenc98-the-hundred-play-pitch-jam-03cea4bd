@@ -5,11 +5,12 @@ labelled lines (Name, Hook, Core loop, Why replay), within 120 words
 and 800 characters of UTF-8 text.
 
 The pitch is a generational matchmaking card game. Its replay engine
-is inheritance: couples the player makes return with children who
-carry their parents' traits and feuds, so the client pool rebuilds
-itself from the player's own earlier matches. Run one hundred is
-played with the grandchildren of run one, which is what makes a
-hundred evenings plausible rather than promised.
+is inheritance: every couple the player seats returns in later
+evenings with children who carry their parents' traits and feuds,
+so the client pool rebuilds itself out of the player's own earlier
+matches. By evening one hundred the player is marrying the
+grandchildren of the very first match, which is what makes a
+hundred plays plausible rather than merely promised.
 
 The output directory defaults to /output; the ENTRY_OUTPUT_DIR
 environment variable overrides it for local verification runs.
