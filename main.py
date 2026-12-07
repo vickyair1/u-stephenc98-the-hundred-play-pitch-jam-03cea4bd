@@ -1,34 +1,70 @@
-"""HEADLINER — four-line game pitch for The Hundred-Play Pitch Jam.
+"""MATCHMADE — entry program for The Hundred-Play Pitch Jam.
 
-Writes the pitch to /output/entry.txt: exactly four labelled lines
-(Name, Hook, Core loop, Why replay), plain UTF-8 text within the
-800-character gate.
+Spec: write one plain-text pitch to /output/entry.txt as exactly four
+labelled lines (Name, Hook, Core loop, Why replay), within 120 words
+and 800 characters of UTF-8 text.
 
-The pitch is a stand-up deck-builder whose replay engine is joke
-expiry: a bit that kills tonight dies tomorrow, so the player must
-keep writing new material, and every retired bit becomes ammunition
-for the rival comic who opens with it. Retiring a joke is therefore
-a dilemma rather than a cleanup step — the player's own past act
-shapes the opposition in later gigs, which is what carries the game
-past a hundred plays.
+The pitch is a generational matchmaking card game. Its replay engine
+is inheritance: couples the player makes return with children who
+carry their parents' traits and feuds, so the client pool rebuilds
+itself from the player's own earlier matches. Run one hundred is
+played with the grandchildren of run one, which is what makes a
+hundred evenings plausible rather than promised.
+
+The output directory defaults to /output; the ENTRY_OUTPUT_DIR
+environment variable overrides it for local verification runs.
 """
 
+import os
 from pathlib import Path
 
-LINES = [
-    "Name: HEADLINER",
-    "Hook: You are a stand-up comic with five minutes, a hand of jokes, and a crowd that has already heard your best one.",
-    "Core loop: In thirty seconds you read the room, play your opener, and turn the first heckle into a callback before the laugh meter dies.",
-    "Why replay: A joke that kills tonight dies tomorrow, so every gig demands a new set — rooms turn rowdy, tired or corporate, hecklers improvise, and your rival steals the bits you retire and opens with them, so you climb from open mic to headliner by outwriting your own old act.",
-]
+NAME = "MATCHMADE"
+HOOK = (
+    "Every couple you make comes back — with children, grudges, "
+    "and a wedding only you can arrange."
+)
+CORE_LOOP = (
+    "In thirty seconds you read two strangers' cards, seat them "
+    "over tea, and pick the topic that turns frost into sparks "
+    "before they walk out."
+)
+WHY_REPLAY = (
+    "Your couples return with babies who inherit their parents' "
+    "traits and feuds, so the pool rebuilds itself — the shy "
+    "baker's daughter courts the rival family's son, old grudges "
+    "narrow your choices, and a hundred evenings later you are "
+    "marrying the grandchildren of your very first match."
+)
+
+MAX_CHARS = 800
+MAX_WORDS = 120
+
+
+def compose() -> str:
+    lines = [
+        f"Name: {NAME}",
+        f"Hook: {HOOK}",
+        f"Core loop: {CORE_LOOP}",
+        f"Why replay: {WHY_REPLAY}",
+    ]
+    text = "\n".join(lines)
+    assert len(lines) == 4, "pitch must have exactly four lines"
+    assert 1 <= len(text) <= MAX_CHARS, f"char budget: {len(text)}"
+    assert len(text.split()) <= MAX_WORDS, f"word budget: {len(text.split())}"
+    assert text.strip(), "pitch must not be only whitespace"
+    return text
 
 
 def main() -> None:
-    text = "\n".join(LINES)
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-    print(f"wrote {out}: {len(text)} chars, {len(text.split())} words, {len(LINES)} lines")
+    text = compose()
+    out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_bytes(text.encode("utf-8"))
+    print(
+        f"entry written: {target} "
+        f"({len(text)} chars, {len(text.split())} words, 4 lines)"
+    )
 
 
 if __name__ == "__main__":
